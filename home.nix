@@ -25,8 +25,11 @@ let
     };
 in
 {
-  imports = [ ./modules/wallpaper.nix ];
-  
+  imports = [
+    ./modules/wallpaper.nix 
+    ./modules/home/caelestia.nix
+    ./modules/home/special-ws.nix
+  ];
   wallpaper = ./config/wallpapers/wallhaven-vp22dm.jpg;
   home = {
     username = "ash";
@@ -45,7 +48,6 @@ in
         pkgs.lua-language-server
         pkgs.jdt-language-server
         pkgs.clang-tools
-        pkgs.rust-analyzer
         pkgs.nixd
         pkgs.bash-language-server
         pkgs.shellcheck
@@ -53,9 +55,9 @@ in
         pkgs.fzf
         pkgs.ripgrep
         pkgs.nodejs
-        pkgs.cargo
         pkgs.rustc
-        
+        pkgs.rustup
+
         (pkgs.python3.withPackages (ps: with ps; [
           pynvim
           jupyter-client
@@ -88,11 +90,9 @@ in
 
     sessionVariables = {
       EDITOR = "nvim";
+      QS_ICON_THEME = "Papirus-Dark";
     };
   };
-
-
-  home.file.".config/user".source = ./user.png;
 
   xdg.configFile = lib.genAttrs configDir (name : {
     source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/${name}";

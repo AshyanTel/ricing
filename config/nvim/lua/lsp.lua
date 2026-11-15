@@ -28,6 +28,15 @@ vim.lsp.config("jdtls", {
     settings = {
         java = {
             sourcePaths = { "src" },
+            configuration = {
+                runtimes = {
+                    {
+                        name = "JavaSE-25",
+                        path = "/nix/store/a8v9z3d29nxv14b27wxaadsp5ffl4gzk-openjdk-headless-25.0.4.1+1/lib/openjdk",
+                        default = true,
+                    },
+                },
+            },
         },
     },
 })

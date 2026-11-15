@@ -264,4 +264,32 @@ require("lazy").setup({
             vim.g.molten_virt_text_output = true
         end,
     },
+    {
+        'vyfor/cord.nvim',
+        build = ':Cord update',
+        event = 'VeryLazy',
+        opts = {
+            'vyfor/cord.nvim',
+            build = ':Cord update',
+            event = 'VeryLazy',
+            opts = {
+                display = {
+                    theme = 'catppuccin',
+                    flavor = 'dark',
+                },
+                idle = {
+                    timeout = 60000,
+                    details = 'AFK',
+                },
+                text = {
+                    editing = function(opts)
+                        return 'Editing ' .. opts.filename
+                    end,
+                    workspace = function(opts)
+                        return 'Project: ' .. opts.workspace
+                    end,
+                },
+            },
+        },
+    },
 })

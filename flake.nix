@@ -16,6 +16,10 @@
       url = "github:hyprwm/Hyprland";
       flake = false;
     };
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, catppuccin, lanzaboote, ...}@inputs: {

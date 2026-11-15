@@ -6,8 +6,8 @@ require("animations")
 ---------------------
 
 -- Menus
-local menu = "rofi -show drun -show-icons"
-local powerM = "rofi -show p -modi p:rofi-power-menu"
+local menu = "caelestia:launcher"
+local sessionM = "caelestia:session"
 local emojiM = "rofimoji -a type copy"
 local sshM = "rofi -show ssh"
 local calcM = "rofi -show calc"
@@ -20,11 +20,8 @@ local fileManager = "kitty yazi"
 local browser = "firefox"
 local discordClient = "vesktop"
 -- Utilities
-local screenshotTool = "hyprshot"
-local idler = "hypridle"
-local lockScreen = "hyprlock"
-local bar = "waybar"
-local wallpaperSetter = "mpvpaper -pfo \"no-audio loop panscan=1.0\" '*' ~/.config/wallpaper.png"
+local lockScreen = "caelestia shell lock lock"
+local bar = "caelestia shell"
 
 -------------------
 ---- AUTOSTART ----
@@ -36,9 +33,6 @@ local wallpaperSetter = "mpvpaper -pfo \"no-audio loop panscan=1.0\" '*' ~/.conf
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
---  hl.exec_cmd(ide) -- While Editing,) can be nice to comeback
-hl.exec_cmd(wallpaperSetter)
-hl.exec_cmd(idler)
 hl.exec_cmd(bar)
 end)
 
@@ -101,7 +95,7 @@ hl.config({
   },
 
   decoration = {
-    rounding = 0,
+    rounding = 15,
     rounding_power = 2,
 
     -- Change transparency of focused and unfocused windows
@@ -281,8 +275,11 @@ hl.bind(mainMod .. " + Y", cycle_layout) -- Cycle layouts: dwindle -> master -> 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lockScreen)) -- Lock screen immediately
 
 -- Menus
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd(powerM))
+hl.bind(mainMod .. " + R", hl.dsp.global(menu))
+hl.bind(mainMod .. " + CONTROL + L", hl.dsp.global(sessionM))
+hl.bind(mainMod .. " + B", hl.dsp.global("caelestia:sidebar"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.global("caelestia:clearNotifs"))
+
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(sshM))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(winM))
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(calcM))
@@ -291,8 +288,8 @@ hl.bind(mainMod .. " + N", hl.dsp.layout("move +col"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.layout("move -col"))
 hl.bind(mainMod .. " + comma", hl.dsp.layout("swapcol l"))
 -- Screenshot
-hl.bind("PRINT", hl.dsp.exec_cmd(screenshotTool .. " -z --clipboard-only -m output"))
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd(screenshotTool .. " -z --clipboard-only -m region"))
+hl.bind("PRINT", hl.dsp.global("caelestia:screenshot"))
+hl.bind("SHIFT + PRINT", hl.dsp.global("caelestia:screenshotFreeze"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(
@@ -339,13 +336,12 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(
-  mainMod .. " + SHIFT + S",
-  hl.dsp.window.move({
-    workspace = "special:magic",
-  })
-)
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("special-ws cycle"))
+
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("special-ws sendcycle"))
+
+hl.bind(mainMod .. " + CONTROL + S", hl.dsp.exec_cmd("special-ws"))
+hl.bind(mainMod .. " + CONTROL + SHIFT + S", hl.dsp.exec_cmd("special-ws send"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(

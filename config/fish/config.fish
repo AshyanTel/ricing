@@ -12,7 +12,7 @@ if status is-interactive
     source (/run/current-system/sw/bin/starship init fish --print-full-init | psub)
 
     set fish_greeting ""
-    set -x PATH $PATH $HOME/scripts
+    set -x PATH $PATH $HOME/scripts $HOME/.cargo/bin
     set -gx EDITOR nvim  
 
     function reboot-win
