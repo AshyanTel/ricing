@@ -292,4 +292,7 @@ require("lazy").setup({
             },
         },
     },
+    {
+        'aklt/plantuml-syntax'
+    },
 })

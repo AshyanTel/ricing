@@ -220,13 +220,14 @@ style = 'fg:lang_rust bg:surface0 bold'
 symbol = ' '
 
 [nix_shell]
-format = "[ \ue0b1](fg:overlay0 bg:surface0)[ $symbol$state( \\($name)\\)]($style)"
+format = "[ \ue0b1](fg:overlay0 bg:surface0)[ $symbol]($style)"
 style = 'fg:sapphire bg:surface0 bold'
 symbol = '󱄅 '
 
 [direnv]
-format = "[ \ue0b1](fg:overlay0 bg:surface0)[ $symbol$loaded/$allowed]($style)"
+format = "[\ue0b1](fg:overlay0 bg:surface0)[ $symbol]($style)"
 style = 'fg:yellow bg:surface0'
+symbol = '󰐍 '
 disabled = false
 
 [sudo]
@@ -262,5 +263,9 @@ symbol = ' '
 #--- New line.
 [character]
 format = "[\u2588](fg:surface0)$symbol[ ](bg:surface0)[\ue0b0](fg:surface0 bg:mantle)[\ue0b0 ](fg:mantle)"
-success_symbol = '[\$](bold bright-green bg:surface0)'
+success_symbol = '[I](bold bright-green bg:surface0)'
 error_symbol = '[#](bold bright-red bg:surface0)'
+vimcmd_symbol = '[N](bold bright-blue bg:surface0)'
+vimcmd_visual_symbol = '[V](bold bright-yellow bg:surface0)'
+vimcmd_replace_symbol = '[R](bold mauve bg:surface0)'
+vimcmd_replace_one_symbol = '[r](bold mauve bg:surface0)'

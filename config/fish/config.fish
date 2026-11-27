@@ -14,6 +14,14 @@ if status is-interactive
     set fish_greeting ""
     set -x PATH $PATH $HOME/scripts $HOME/.cargo/bin
     set -gx EDITOR nvim  
+    
+    fish_vi_key_bindings 
+    set fish_cursor_default block
+    set fish_cursor_insert line
+    set fish_cursor_replace_one underscore
+    bind -M insert -m default jk backward-char force-repaint
+    bind -M insert \r 'commandline -i \n'
+    bind -M default \r execute
 
     function reboot-win
         sudo efibootmgr --bootnext 0000

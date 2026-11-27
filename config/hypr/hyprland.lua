@@ -21,7 +21,7 @@ local browser = "firefox"
 local discordClient = "vesktop"
 -- Utilities
 local lockScreen = "caelestia shell lock lock"
-local bar = "caelestia shell"
+local wallpaperSetter = "mpvpaper -pfo \"no-audio loop panscan=1.0\" '*' ~/.config/wallpaper.png"
 
 -------------------
 ---- AUTOSTART ----
@@ -33,7 +33,7 @@ local bar = "caelestia shell"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-hl.exec_cmd(bar)
+    hl.exec_cmd(wallpaperSetter)
 end)
 
 -------------------------------
@@ -457,4 +457,37 @@ hl.window_rule({
 
   move = "20 monitor_h-120",
   float = true,
+})
+
+hl.window_rule({
+  name = "thunderbird-special",
+  match = { class = "^(thunderbird)$" },
+  workspace = "special:mail",
+  scrolling_width = 1,
+})
+
+hl.window_rule({
+  name = "vesktop-special",
+  match = { class = "^(vesktop)$" },
+  workspace = "special:coms",
+  scrolling_width = 1,
+})
+
+hl.window_rule({
+  name = "tidal-special",
+  match = { class = "^(tidal-hifi)$" },
+  workspace = "special:music",
+  scrolling_width = 1,
+})
+
+hl.window_rule({
+    name = "steam-special",
+    match = { class = "^(steam)$" },
+    workspace = "special:games",
+    scrolling_width = 1,
+})
+
+hl.window_rule({
+    name = "kitty-open",
+    match = { class = "^(kitty)$" },
 })

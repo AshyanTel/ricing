@@ -68,4 +68,18 @@
       };
     };
   };
+  templates = {
+    rust = {
+      path = ./templates/rust;
+      description = "rust minimal config with rustc, cargo.";
+    };
+    python = {
+      path = ./templates/python;
+      description = "Python minimal config with uv.";
+    };
+    c = {
+      path = ./templates/c;
+      description = "C minimal config with gcc, gnumake, gdb.";
+    };
+  };
 }

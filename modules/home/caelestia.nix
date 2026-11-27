@@ -12,7 +12,7 @@ in
 
   programs.caelestia = {
     enable = true;
-
+    systemd.environment = [ "QS_ICON_THEME=Papirus-Dark" ];
     settings = {
       services.defaultPlayer = "tidal-hifi";
       appearance.font = {
@@ -37,9 +37,14 @@ in
           { name = "magic"; icon = "wand_stars"; }
           { name = "code"; icon = "code"; }
           { name = "special"; icon = "auto_awesome"; }
-          { name = "discord"; icon = "forum"; }
+          { name = "coms"; icon = "forum"; }
           { name = "music"; icon = "music_cast"; }
           { name = "sysmon"; icon = "monitor_heart"; }
+          { name = "todo"; icon = "checklist"; }
+          { name = "help"; icon = "help"; }
+          { name = "teach"; icon = "teach"; } 
+          { name = "mail"; icon = "mail"; }
+          { name = "games"; icon = "joystick"; }
         ];
       };
       background.wallpaperEnabled = false;
