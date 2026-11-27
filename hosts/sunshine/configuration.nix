@@ -34,13 +34,18 @@
     ];
   };
 
+  services.gnome.gnome-keyring.enable = true;
+
   security = { 
     pam.services = {
       hyprlock = {
         fprintAuth = true;
         rules.auth.fprintd.settings.timeout = 10;
       };
-      greetd.fprintAuth = true;
+      greetd = { 
+        fprintAuth = true;
+        enableGnomeKeyring = true;
+      };
     };
     sudo = {
       enable = true;
@@ -182,7 +187,7 @@
   users.users."ash" = {
     isNormalUser = true;
     description = "ash";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = [
     ];
     shell = pkgs.fish;

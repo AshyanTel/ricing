@@ -1,4 +1,6 @@
 if status is-interactive
+    zoxide init fish | source
+    atuin init fish | source 
 
     #Adapt starship config to terminal used.
     switch $TERM
@@ -20,8 +22,7 @@ if status is-interactive
     set fish_cursor_insert line
     set fish_cursor_replace_one underscore
     bind -M insert -m default jk backward-char force-repaint
-    bind -M insert \r 'commandline -i \n'
-    bind -M default \r execute
+    bind -M insert shift-enter 'commandline -i \n'
 
     function reboot-win
         sudo efibootmgr --bootnext 0000
@@ -34,6 +35,10 @@ if status is-interactive
     alias vimdiff "nvim -d"
     alias icat "kitten icat"
     alias ktheme "kitten theme"
+
+    abbr -a mkpy 'nix flake init -t ~/dots#python; and git add -A; and direnv allow'
+    abbr -a mkrs 'nix flake init -t ~/dots#rust; and git add -A; and direnv allow'
+    abbr -a mkc  'nix flake init -t ~/dots#c; and git add -A; and direnv allow'
 
     #--- DAILY ALIAS ---#
     function cat -d "Alias to bat --pager never --style plain $args"

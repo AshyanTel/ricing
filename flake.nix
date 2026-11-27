@@ -20,6 +20,10 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, catppuccin, lanzaboote, ...}@inputs: {
@@ -39,6 +43,7 @@
               imports = [
                 catppuccin.homeModules.catppuccin
                 ./home.nix
+                inputs.nix-index-database.homeModules.nix-index
               ];
             };
             
@@ -67,19 +72,19 @@
         ];
       };
     };
-  };
-  templates = {
-    rust = {
-      path = ./templates/rust;
-      description = "rust minimal config with rustc, cargo.";
-    };
-    python = {
-      path = ./templates/python;
-      description = "Python minimal config with uv.";
-    };
-    c = {
-      path = ./templates/c;
-      description = "C minimal config with gcc, gnumake, gdb.";
+    templates = {
+      rust = {
+        path = ./templates/rust;
+        description = "rust minimal config with rustc, cargo.";
+      };
+      python = {
+        path = ./templates/python;
+        description = "Python minimal config with uv.";
+      };
+      c = {
+        path = ./templates/c;
+        description = "C minimal config with gcc, gnumake, gdb.";
+      };
     };
   };
 }

@@ -1,0 +1,8 @@
+default:
+    @just --list
+
+build:
+    bear -- make
+
+clean:
+    make clean
