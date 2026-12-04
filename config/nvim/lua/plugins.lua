@@ -8,7 +8,8 @@ if not vim.uv.fs_stat(lazypath) then
 end
 
 vim.opt.rtp:prepend(lazypath)
-
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 require("lazy").setup({
     {
         "catppuccin/nvim",
@@ -19,7 +20,7 @@ require("lazy").setup({
         },
         config = function(_, opts)
             require("catppuccin").setup(opts)
-            vim.cmd.colorscheme("catppuccin")
+            vim.cmd.colorscheme("catppuccin-mocha")
         end,
     },
     {
@@ -295,4 +296,40 @@ require("lazy").setup({
     {
         'aklt/plantuml-syntax'
     },
+    {
+        "folke/snacks.nvim",
+        priority = 1000,
+        lazy = false,
+        opts = {
+            picker = { enabled = true },
+            explorer = { enabled = true },
+            notifier = { enabled = true },
+            indent = { enabled = true },
+            scroll = { enabled = true },
+            dim = { enabled = true },
+            words = { enabled = true },
+            input = { enabled = true },
+            statuscolumn = { enabled = true },
+            bigfile = { enabled = true },
+            quickfile = { enabled = true },
+            dashboard = { enabled = true },
+            scope = { enabled = true },
+        },
+    },
 })
+local snacks_notify = vim.notify
+vim.notify = function(msg, level, opts)
+  snacks_notify(msg, level, opts)
+  local urgency = level == vim.log.levels.ERROR and "critical" or "normal"
+  vim.system({ "notify-send", "-u", urgency, "Neovim", tostring(msg) })
+end
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = function()
+    if vim.fn.argc() == 0 then
+      vim.schedule(function() Snacks.explorer() end)
+    end
+  end,
+})
+
+vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })

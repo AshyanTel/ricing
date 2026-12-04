@@ -15,12 +15,31 @@ map("n", "<F5>", function()
     vim.fn.winrestview(view)
 end)
 
+map({ "n", "t" }, "<C-t>", function() Snacks.explorer() end)
+map({ "n", "t" }, "<C-\\>", function() Snacks.terminal() end)
+map({ "n", "t" }, "<C-g>", function() Snacks.lazygit() end)
+map({ "n", "t" }, "<C-s>", function() Snacks.scratch.select() end)
+map({ "n", "t" }, "<S-l>", function() Snacks.select.buffer() end)
+
+map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
+
+map("n", "<C-h>", "<C-w>h", { desc = "Left window" })
+map("n", "<C-j>", "<C-w>j", { desc = "Lower window" })
+map("n", "<C-k>", "<C-w>k", { desc = "Upper window" })
+map("n", "<C-l>", "<C-w>l", { desc = "Right window" })
+
+map("t", "<C-h>", "<cmd>wincmd h<CR>", { desc = "Left window" })
+map("t", "<C-j>", "<cmd>wincmd j<CR>", { desc = "Lower window" })
+map("t", "<C-k>", "<cmd>wincmd k<CR>", { desc = "Upper window" })
+map("t", "<C-l>", "<cmd>wincmd l<CR>", { desc = "Right window" })
+
 map("n", "<leader>f", ":Files<CR>")
 map("n", "<leader>b", ":Buffers<CR>")
 map("n", "<leader>g", ":Rg<CR>")
 map("n", "<leader>p", ":MarkdownPreviewToggle<CR>")
 map("n",  "<leader>y", "<cmd>Yazi<CR>")
-vim.keymap.set({ "n", "v" }, "<leader>mf", function()
+map({ "n", "v" }, "<leader>mf", function()
     require("conform").format({ lsp_format = "fallback" })
 end, { desc = "Formater le buffer md" })
 local function outline()
@@ -47,8 +66,8 @@ local function outline()
         })
     end)
 end
-vim.keymap.set("n", "<leader>mo", outline, { desc = "Outline (markdown)" })
-vim.keymap.set("v", "<leader>jv", ":<C-u>MoltenEvaluateVisual<CR>gv", { silent = true })
+map("n", "<leader>mo", outline, { desc = "Outline (markdown)" })
+map("v", "<leader>jv", ":<C-u>MoltenEvaluateVisual<CR>gv", { silent = true })
 
 local function run_cell()
   local cur, last = vim.fn.line("."), vim.fn.line("$")
@@ -60,7 +79,7 @@ local function run_cell()
   vim.fn.setpos("'>", { 0, e - 1, 1, 0 })
   vim.cmd("MoltenEvaluateVisual")
 end
-vim.keymap.set("n", "<leader>jr", run_cell, { desc = "Run cell" })
+map("n", "<leader>jr", run_cell, { desc = "Run cell" })
 
 local function sync_notebook()
   vim.cmd("write")
@@ -76,4 +95,4 @@ local function sync_notebook()
   end)
 end
 
-vim.keymap.set("n", "<leader>js", sync_notebook, { desc = "Sync notebook" })
+map("n", "<leader>js", sync_notebook, { desc = "Sync notebook" })
