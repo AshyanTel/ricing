@@ -27,8 +27,8 @@ in
 {
   imports = [
     ./modules/wallpaper.nix 
-      ./modules/home/caelestia.nix
-      ./modules/home/special-ws.nix
+    ./modules/home/caelestia.nix
+    ./modules/home/special-ws.nix
   ];
 
   wallpaper = ./config/wallpapers/wallhaven-w5weqp.jpg;
@@ -90,10 +90,8 @@ in
       imagemagick
       luajitPackages.magick
 
-      (callPackage "${self}/pkgs/nmtui-go.nix" { })
       (callPackage "${self}/pkgs/ankama-launcher.nix" { })
       (callPackage "${self}/pkgs/rarsm.nix" { })
-      (callPackage "${self}/pkgs/bluej.nix" { })
     ];
     pointerCursor = {
       enable = true;
