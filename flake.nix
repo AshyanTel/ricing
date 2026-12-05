@@ -66,6 +66,7 @@
               imports = [
                 catppuccin.homeModules.catppuccin
                 ./home.nix
+                inputs.nix-index-database.homeModules.nix-index
               ];
             };
           }

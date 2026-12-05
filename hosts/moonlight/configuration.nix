@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ lib, pkgs, ... }:
+{ lib, config, pkgs, ... }:
 
 {
   imports =
@@ -20,6 +20,15 @@
     ../../modules/ctf.nix
   ];
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      haskellPackages = prev.haskellPackages.override {
+        overrides = hfinal: hprev: {
+          language-docker = prev.haskell.lib.doJailbreak hprev.language-docker;
+        };
+      };
+    })
+  ];
 
   security = { 
     sudo = {
@@ -28,6 +37,7 @@
         Defaults timestamp_timeout=0
       '';
     };  
+    pam.services.greetd.enableGnomeKeyring = true;
   };
 
   virtualisation.docker.enable = true;
@@ -36,7 +46,6 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.systemd.enable = true;
 
   boot.lanzaboote = {
     enable = true;
@@ -91,37 +100,13 @@
         };
 
         settings = {
-          GTK = {
+      gnome.gnome-keyring.enable = true;    GTK = {
            application_prefer_dark_theme = true;
           };
         };
         extraCss = builtins.readFile ../../regreet/theme.css;
-      };
-
-    tlp = {
-      enable = true;
-      settings = {
-        CPU_SCALING_GOVERNOR_ON_AC = "powersave";
-        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-
-        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
-        CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-
-        CPU_MIN_PERF_ON_AC = 0;
-        CPU_MAX_PERF_ON_AC = 100;
-        CPU_MIN_PERF_ON_BAT = 0;
-        CPU_MAX_PERF_ON_BAT = 50;
-
-        PLATFORM_PROFILE_ON_AC = "balanced";
-        PLATFORM_PROFILE_ON_BAT = "low-power";
-
-        RUNTIME_PM_ON_AC = "on";
-        RUNTIME_PM_ON_BAT = "auto";
-
-        USB_AUTOSUSPEND = 1;
-      };
     };
-    upower.enable = true;
+    gnome.gnome-keyring.enable = true;
   };
 
   hardware.bluetooth.enable = true;
@@ -140,9 +125,18 @@
       plugins = with pkgs.obs-studio-plugins; [
         obs-backgroundremoval
       ];
+    };  
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc
+        zlib
+      ];
     };
   };
-
+  
+  
+  
   xdg.portal = {
     enable = true;
 
@@ -185,7 +179,7 @@
   users.users."ash" = {
     isNormalUser = true;
     description = "ash";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker"];
     packages = [
     ];
     shell = pkgs.fish;
@@ -199,7 +193,7 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment = {
-    etc."greetd/wallpaper.png".source = ../../config/wallpapers/teto.png;
+    etc."greetd/wallpaper.png".source = config.home-manager.users.ash.wallpaper;
     sessionVariables = {
       GDK_SCALE = "1";
       QT_SCALE_FACTOR = "1";
