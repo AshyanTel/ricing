@@ -13,7 +13,6 @@
     ../../modules/fonts.nix
     ../../modules/audio.nix
     ../../modules/burautics.nix
-    ../../modules/dev.nix
     ../../modules/gaming.nix
     ../../modules/social.nix
     ../../modules/utils.nix

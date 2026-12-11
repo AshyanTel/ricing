@@ -32,6 +32,8 @@ in
     ./utils/tmux.nix
     ./utils/tools.nix
     ./utils/neovim.nix
+    ./utils/dev.nix
+
     ./desktop/modules/wallpaper.nix 
     ./desktop/modules/caelestia.nix
     ./desktop/modules/special-ws.nix
@@ -47,41 +49,6 @@ in
       libsForQt5.qtstyleplugin-kvantum
       kdePackages.qtstyleplugin-kvantum
       catppuccin-kvantum
-
-      tree-sitter
-      gcc
-      shellcheck
-      fd
-      just
-      hyperfine
-      yq-go
-      dust
-      tealdeer
-      ripgrep
-      nodejs
-      rustc
-      rustup
-      lazydocker
-      dive
-      hadolint
-      deno
-      procs
-      xh
-      tokei
-      difftastic
-      glab forgejo-cli
-
-      (python3.withPackages (ps: with ps; [
-                             pynvim
-                             jupyter-client
-                             ipykernel
-                             pylatexenc
-                             matplotlib
-                             numpy
-                             scipy
-                             scikit-image
-                             imageio
-      ]))        
 
       (callPackage "${self}/pkgs/ankama-launcher.nix" { })
       (callPackage "${self}/pkgs/rarsm.nix" { })
