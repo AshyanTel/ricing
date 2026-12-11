@@ -30,6 +30,7 @@ in
     ./utils/fish.nix
     ./utils/starship.nix
     ./utils/tmux.nix
+    ./utils/tools.nix
     ./desktop/modules/wallpaper.nix 
     ./desktop/modules/caelestia.nix
     ./desktop/modules/special-ws.nix
@@ -189,33 +190,6 @@ in
       ];
       sideloadInitLua = true;
     };
-
-    direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
-
-    atuin = {
-      enable = true;
-      enableFishIntegration = true;
-      settings = {
-        auto_sync = false;
-        filter_mode = "directory";
-        style = "auto";
-        enter_accept = true;
-        keymap_mode = "vim-normal";
-        show_preview = true;
-      };
-    };
-
-    zoxide = {
-      enable = true;
-      enableFishIntegration = true;
-    };
-    fzf.enable = true;
-
-    nix-index-database.comma.enable = true;
-
   };
 
   catppuccin = {
