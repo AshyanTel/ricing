@@ -30,5 +30,6 @@
     };
 
     nix-index-database.comma.enable = true;
+    eza.enable = true;
   };
 }
