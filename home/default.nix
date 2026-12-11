@@ -26,10 +26,10 @@ yaziline = pkgs.fetchFromGitHub {
 in
 {
   imports = [
-    ./home/common/git.nix
-    ../modules/wallpaper.nix 
-    ../modules/home/caelestia.nix
-    ../modules/home/special-ws.nix
+    ./utils/git.nix
+    ./desktop/modules/wallpaper.nix 
+    ./desktop/modules/caelestia.nix
+    ./desktop/modules/special-ws.nix
   ];
 
   wallpaper = ../config/wallpapers/wallhaven-w5weqp.jpg;
