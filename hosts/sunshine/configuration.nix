@@ -13,7 +13,6 @@
     ../../modules/fonts.nix
     ../../modules/audio.nix
     ../../modules/burautics.nix
-    ../../modules/dev.nix
     ../../modules/gaming.nix
     ../../modules/social.nix
     ../../modules/utils.nix
@@ -127,7 +126,6 @@
       withUWSM = true;
     };
     fish.enable = true;
-    starship.enable = true;
     dconf.enable = true;
     obs-studio = {
       enable = true;
