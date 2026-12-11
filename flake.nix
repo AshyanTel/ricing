@@ -42,13 +42,12 @@
             home-manager.users.ash = {
               imports = [
                 catppuccin.homeModules.catppuccin
+                inputs.nix-index-database.homeModules.nix-index
                 ./home
                 ./home/utils
                 ./home/desktop
-                inputs.nix-index-database.homeModules.nix-index
               ];
             };
-            
           }
         ];
       };
@@ -67,6 +66,7 @@
             home-manager.users.ash = {
               imports = [
                 catppuccin.homeModules.catppuccin
+                inputs.nix-index-database.homeModules.nix-index
                 ./home
                 ./home/utils
                 ./home/desktop.nix
@@ -75,9 +75,28 @@
           }
         ];
       };
+
       starlight = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [ ./hosts/starlight/configuration.nix ];
+        modules = [
+          ./hosts/starlight/configuration.nix
+          
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs self; };
+
+            home-manager.users.ash = {
+              imports = [
+                catppuccin.homeModules.catppuccin
+                inputs.nix-index-database.homeModules.nix-index
+                ./home
+                ./home/utils
+              ];
+            };
+          }
+        ];
       };
     };
     templates = {
