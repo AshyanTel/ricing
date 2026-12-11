@@ -1,4 +1,4 @@
-{ pkgs, self, ... }:
+{ ... }:
 
 {
   imports = [
@@ -16,6 +16,7 @@
     ./desktop/modules/special-ws.nix
     ./desktop/theme.nix
     ./desktop/yazi.nix
+    ./desktop/apps.nix
   ];
 
   wallpaper = ../config/wallpapers/wallhaven-w5weqp.jpg;
@@ -23,19 +24,6 @@
     username = "ash";
     homeDirectory = "/home/ash";
     stateVersion = "26.05";
-    packages =  with pkgs;
-    [
-      (callPackage "${self}/pkgs/ankama-launcher.nix" { })
-      (callPackage "${self}/pkgs/rarsm.nix" { })
-    ];
-  };
-
-  xdg.desktopEntries.rars = {
-    name = "RARS";
-    exec = "rars";
-    icon = "utilities-terminal";
-    comment = "RISC-V Assembler and Runtime Simulator";
-    categories = [ "Development" ];
   };
 
   programs = {
