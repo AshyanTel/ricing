@@ -37,6 +37,7 @@ in
     ./desktop/modules/wallpaper.nix 
     ./desktop/modules/caelestia.nix
     ./desktop/modules/special-ws.nix
+    ./desktop/theme.nix
   ];
 
   wallpaper = ../config/wallpapers/wallhaven-w5weqp.jpg;
@@ -46,25 +47,12 @@ in
     stateVersion = "26.05";
     packages =  with pkgs;
     [
-      libsForQt5.qtstyleplugin-kvantum
-      kdePackages.qtstyleplugin-kvantum
-      catppuccin-kvantum
-
       (callPackage "${self}/pkgs/ankama-launcher.nix" { })
       (callPackage "${self}/pkgs/rarsm.nix" { })
     ];
-    pointerCursor = {
-      enable = true;
-      name = "Bibata-Modern-Classic";
-      package = pkgs.bibata-cursors;
-      size = 20;
-      gtk.enable = true;
-      x11.enable = true;
-    };
 
     sessionVariables = {
       EDITOR = "nvim";
-      QS_ICON_THEME = "Papirus-Dark";
     };
   };
 
@@ -128,51 +116,5 @@ in
         }
       '';
     };
-  };
-
-  catppuccin = {
-    enable = true;
-    autoEnable = true;
-    flavor = "mocha";
-    accent = "mauve";
-    yazi.enable = false;
-  };
-
-  gtk = {
-    enable = true;
-    theme = {
-      name = "catppuccin-mocha-mauve-standard";
-      package = pkgs.catppuccin-gtk.override {
-        accents = [ "mauve" ];
-        size = "standard";
-        tweaks = [ ];
-        variant = "mocha";
-      };
-    };
-
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-    };
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-    };
-
-    cursorTheme = {
-      name = "Bibata-Modern-Classic";
-      package = pkgs.bibata-cursors;
-      size = 20;
-    };
-  };
-
-  dconf.enable = true;
-  dconf.settings."org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
-    gtk-theme = "catppuccin-mocha-mauve-standard";
-  };
-
-  qt = {
-    enable = true;
-    platformTheme.name = "gtk3";
-    style.name = "kvantum";
   };
 }
