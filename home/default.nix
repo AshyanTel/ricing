@@ -4,25 +4,6 @@ let
 configPath = ../config;
 dotfilesDir = "${config.home.homeDirectory}/dots";
 configDir = builtins.attrNames (builtins.readDir configPath);
-
-yazi-plugins = pkgs.fetchFromGitHub {
-  owner = "yazi-rs";
-  repo = "plugins";
-  rev = "6229767f7fef39a2a78f5cee9122cc4dfb43f327";
-  hash = "sha256-/BNGoWziHIZ9i+RoTWGq/q3ZowNCyHGBOWiz8v2/vOE=";
-};
-yazi-flavors = pkgs.fetchFromGitHub {
-  owner = "yazi-rs";
-  repo = "flavors";
-  rev = "1183892c904f7f0efdf4473e856ed308b7bea98d"; 
-  hash = "sha256-E1OUF1+mT0V3crVxkewG2Y7hRu8fO+0oRl6NlINmw+o=";
-};
-yaziline = pkgs.fetchFromGitHub {
-  owner = "llanosrocas";
-  repo = "yaziline.yazi";
-  rev = "029b27d55361b4b87d0982237f9730b49b4e7a3a";
-  hash = "sha256-oYvbhAi1xHn8XKgnwBYrHBqRReX4kJDkmSTs15RS/2U=";
-};
 in
 {
   imports = [
@@ -38,6 +19,7 @@ in
     ./desktop/modules/caelestia.nix
     ./desktop/modules/special-ws.nix
     ./desktop/theme.nix
+    ./desktop/yazi.nix
   ];
 
   wallpaper = ../config/wallpapers/wallhaven-w5weqp.jpg;
@@ -80,41 +62,8 @@ in
   programs = {
   # Enable home manager it self.. trust...
     home-manager.enable = true;
-  # Git config.
-    
     quickshell = {
       enable = true;
-    };
-
-    yazi = {
-      enable = true;
-      theme = {
-        flavor.dark = "catppuccin-mocha";
-        indicator.padding = {
-          open = builtins.fromJSON ''"\ue0b2"'';
-          close = builtins.fromJSON ''"\ue0b0"'';
-        };
-        status = {
-          sep_left = {
-            open = "";
-            close = builtins.fromJSON ''"\ue0b0"'';
-          };
-          sep_right = {
-            open = builtins.fromJSON ''"\ue0b2"'';
-            close = "";
-          };
-        };
-      };
-      flavors.catppuccin-mocha = "${yazi-flavors}/catppuccin-mocha.yazi";
-      plugins = {
-        full-border = "${yazi-plugins}/full-border.yazi";
-        yaziline = yaziline;
-      };
-      initLua = ''
-        require("full-border"):setup {
-          type = ui.Border.PLAIN,
-        }
-      '';
     };
   };
 }
