@@ -127,7 +127,6 @@
       withUWSM = true;
     };
     fish.enable = true;
-    starship.enable = true;
     dconf.enable = true;
     obs-studio = {
       enable = true;

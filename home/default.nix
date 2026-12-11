@@ -28,6 +28,7 @@ in
   imports = [
     ./utils/git.nix
     ./utils/fish.nix
+    ./utils/starship.nix
     ./desktop/modules/wallpaper.nix 
     ./desktop/modules/caelestia.nix
     ./desktop/modules/special-ws.nix
