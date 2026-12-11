@@ -1,7 +1,7 @@
 { inputs, config, lib, pkgs, self, ... }:
 
 let
-configPath = ./config;
+configPath = ../config;
 dotfilesDir = "${config.home.homeDirectory}/dots";
 configDir = builtins.attrNames (builtins.readDir configPath);
 
@@ -26,12 +26,13 @@ yaziline = pkgs.fetchFromGitHub {
 in
 {
   imports = [
-    ./modules/wallpaper.nix 
-    ./modules/home/caelestia.nix
-    ./modules/home/special-ws.nix
+    ./home/common/git.nix
+    ../modules/wallpaper.nix 
+    ../modules/home/caelestia.nix
+    ../modules/home/special-ws.nix
   ];
 
-  wallpaper = ./config/wallpapers/wallhaven-w5weqp.jpg;
+  wallpaper = ../config/wallpapers/wallhaven-w5weqp.jpg;
   home = {
     username = "ash";
     homeDirectory = "/home/ash";
@@ -133,32 +134,7 @@ in
   # Enable home manager it self.. trust...
     home-manager.enable = true;
   # Git config.
-    git = {
-      enable = true;
-      settings = {
-        user = {
-          email = "auxencemirliaz@ashyantel.dev";
-          name = "ash";
-        };
-        core.editor = "nvim";
-        core.pager = "delta";
-        init.defaultBranch = "main";
-        alias = {
-          adog = "log --all --decorate --oneline --graph";
-        };
-      };
-    };
-
-    delta = {
-      enable = true;
-      enableGitIntegration = true;
-      options = {
-        navigate = true;
-        side-by-side = true;
-        line-numbers = true;
-      };
-    };
-
+    
     quickshell = {
       enable = true;
     };
@@ -167,7 +143,7 @@ in
       enable = true;
       plugins = [
       {
-        plugin = pkgs.callPackage ./pkgs/tmux-power.nix { };
+        plugin = pkgs.callPackage ../pkgs/tmux-power.nix { };
 
         extraConfig = ''
           set -g @tmux_power_theme "#cba6f7"
@@ -264,7 +240,6 @@ in
       enableFishIntegration = true;
     };
     fzf.enable = true;
-    lazygit.enable = true;
 
     nix-index-database.comma.enable = true;
 

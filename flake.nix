@@ -42,7 +42,7 @@
             home-manager.users.ash = {
               imports = [
                 catppuccin.homeModules.catppuccin
-                ./home.nix
+                ./home/default.nix
                 inputs.nix-index-database.homeModules.nix-index
               ];
             };
@@ -65,7 +65,7 @@
             home-manager.users.ash = {
               imports = [
                 catppuccin.homeModules.catppuccin
-                ./home.nix
+                ./home/default.nix
               ];
             };
           }
