@@ -31,6 +31,7 @@ in
     ./utils/starship.nix
     ./utils/tmux.nix
     ./utils/tools.nix
+    ./utils/neovim.nix
     ./desktop/modules/wallpaper.nix 
     ./desktop/modules/caelestia.nix
     ./desktop/modules/special-ws.nix
@@ -48,17 +49,8 @@ in
       catppuccin-kvantum
 
       tree-sitter
-      prettier
-      markdownlint-cli2
-      marksman
       gcc
-      lua-language-server
-      jdt-language-server
-      clang-tools
-      nixd
-      bash-language-server
       shellcheck
-      fish-lsp
       fd
       just
       hyperfine
@@ -89,11 +81,7 @@ in
                              scipy
                              scikit-image
                              imageio
-                             jupytext
       ]))        
-      pyright
-      imagemagick
-      luajitPackages.magick
 
       (callPackage "${self}/pkgs/ankama-launcher.nix" { })
       (callPackage "${self}/pkgs/rarsm.nix" { })
@@ -172,23 +160,6 @@ in
           type = ui.Border.PLAIN,
         }
       '';
-    };
-
-    neovim = {
-      enable = true;
-      withPython3 = true;
-      extraPython3Packages = ps: with ps; [
-        pynvim
-          jupyter-client
-          ipykernel
-          pylatexenc
-          matplotlib
-          imageio
-          scipy
-          scikit-image
-          numpy
-      ];
-      sideloadInitLua = true;
     };
   };
 
