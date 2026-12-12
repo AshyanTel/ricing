@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
-  imports  = [ ./hardware-configuration.nix ];
+  imports  = [ 
+    ./hardware-configuration.nix
+    ../../modules/tailscale.nix
+  ];
 
   boot.loader.grub = {
     enable = true;
@@ -23,6 +26,30 @@
   time.timeZone = "America/Toronto";
   i18n.defaultLocale = "en_US.UTF-8";
   
+  nixpkgs.config.allowUnfree = true;
+
+  nix.settings = {
+    max-jobs = 1;
+    cores = 2;
+  };
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics.enable = true;
+  hardware.nvidia = {
+    open = false;
+    modesetting.enable = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
+
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-cuda;
+    host = "127.0.0.1";
+    loadModels = [ "qwen2.5-coder" ];
+  };
+
+  services.open-webui.enable = true;
+
   users.users.ash = {
     isNormalUser = true;
     uid = 1000;
@@ -30,6 +57,7 @@
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDa+lOtLbipqpZNVGnaY1SsnpJwIkYQ4E+ZmjMWYAay2 ash@sunshine"
     ];
+    shell = pkgs.fish;
   };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -47,7 +75,9 @@
   
   security.sudo.wheelNeedsPassword = false;
 
-  environment.systemPackages = with pkgs; [ git vim ];
+  programs.fish.enable = true;
+
+  environment.systemPackages = with pkgs; [ kitty ];
 
   system.stateVersion = "26.05";
 
