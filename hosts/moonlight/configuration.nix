@@ -17,6 +17,7 @@
     ../../modules/social.nix
     ../../modules/utils.nix
     ../../modules/ctf.nix
+    ../../modules/tailscale.nix
   ];
 
   nixpkgs.overlays = [
@@ -62,6 +63,7 @@
     hostName = "moonlight";  
     networkmanager.enable = true;
     interfaces.enp42s0.wakeOnLan.enable = true;
+    firewall.interfaces."tailscale0".allowedTCPPorts = [ 443 11434 ];
   };
 
   services = {
@@ -109,6 +111,44 @@
   };
 
   hardware.bluetooth.enable = true;
+  
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-rocm;
+    host = "0.0.0.0";
+    loadModels = [ "qwen3-code:30b" "devstral:24b" "qwen3:14b" ];
+    environmentVariables = {
+      OLLAMA_MAX_LOADED_MODELS = "2";
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0";
+      OLLAMA_KEEP_ALIVE = "30m";
+      OLLAMA_CONTEXT_LENGTH = "8192";
+    };
+  };
+
+  services.open-webui = {
+    enable = true;
+    host = "127.0.0.1";
+    environment = {
+      ENABLE_SIGNUP = "false";
+      AIOHTTP_CLIENT_TIMEOUT = "600";
+    };
+  };
+
+  services.caddy = {
+    enable = true;
+    package = pkgs.caddy.withPlugins {
+      plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
+      hash = "sha256-QSiwKqKvSxhksWBF4/MlBOpyXba5xOQ2sRwA0R7399E=";
+    };
+    environmentFile = "/var/lib/caddy/cf.env";
+    virtualHosts."ai.ashyantel.dev".extraConfig = ''
+      tls {
+        dns cloudflare {env.CF_API_TOKEN}
+      }
+      reverse_proxy 127.0.0.1:8080
+    '';
+  };
 
   programs = {
     hyprland = {
