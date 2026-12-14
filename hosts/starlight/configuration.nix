@@ -70,7 +70,7 @@
 
   programs.fish.enable = true;
 
-  environment.systemPackages = with pkgs; [ kitty ];
+  environment.systemPackages = with pkgs; [ kitty bat wakeonlan];
 
   system.stateVersion = "26.05";
 
