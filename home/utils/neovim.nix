@@ -393,16 +393,6 @@ in
         vim.system({ "notify-send", "-u", urgency, "Neovim", tostring(msg) })
       end
 
-      vim.api.nvim_create_autocmd("VimEnter", {
-        callback = function()
-          if vim.fn.argc() > 0 then
-            vim.schedule(function()
-              Snacks.picker.explorer({ enter = false })
-            end)
-          end
-        end,
-      })
-
       vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
     '';
   };
