@@ -4,6 +4,7 @@
   imports  = [ 
     ./hardware-configuration.nix
     ../../modules/tailscale.nix
+    ../../modules/media.nix
   ];
 
   boot.loader.grub = {
@@ -41,14 +42,6 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-cuda;
-    host = "127.0.0.1";
-    loadModels = [ "qwen2.5-coder" ];
-  };
-
-  services.open-webui.enable = true;
 
   users.users.ash = {
     isNormalUser = true;
@@ -77,7 +70,7 @@
 
   programs.fish.enable = true;
 
-  environment.systemPackages = with pkgs; [ kitty ];
+  environment.systemPackages = with pkgs; [ kitty bat wakeonlan];
 
   system.stateVersion = "26.05";
 
