@@ -73,6 +73,7 @@ in
       ]))
       overlength
       scrolleof
+      plenary-nvim
     ];
 
     initLua = ''

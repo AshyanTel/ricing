@@ -42,6 +42,14 @@
         description = "Return to git project root";
         body = "cd (git rev-parse --show-toplevel)";
       };
+      bootwin = {
+        description = "Reboot windows";
+        body = "sudo efibootmgr --bootnext 0000; reboot";
+      };
+      wake = {
+        description = "wake moonlight";
+        body = "ssh starlight 'wakeonlan d8:bb:c1:a3:83:cd'";
+      };
     };
   };
 }
