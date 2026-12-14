@@ -25,7 +25,7 @@
       kt        = "kitten theme";
       cat       = ''bat --pager never --style plain --theme "Catppuccin Mocha"'';
       ls        = "eza -l --git --icons auto";
-      la        = "eza -;A --git --git-ignore --icons auto";
+      la        = "eza -A --git --git-ignore --icons auto";
       lg        = "lazygit";
       nixd      = "nix develop -c fish";
       nixb      = "nix build -o target";

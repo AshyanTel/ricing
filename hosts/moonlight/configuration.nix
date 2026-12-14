@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ lib, pkgs, ... }:
+{ lib, config, pkgs, ... }:
 
 {
   imports =
@@ -13,13 +13,22 @@
     ../../modules/fonts.nix
     ../../modules/audio.nix
     ../../modules/burautics.nix
-    ../../modules/dev.nix
     ../../modules/gaming.nix
     ../../modules/social.nix
     ../../modules/utils.nix
     ../../modules/ctf.nix
+    ../../modules/tailscale.nix
   ];
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      haskellPackages = prev.haskellPackages.override {
+        overrides = hfinal: hprev: {
+          language-docker = prev.haskell.lib.doJailbreak hprev.language-docker;
+        };
+      };
+    })
+  ];
 
   security = { 
     sudo = {
@@ -28,6 +37,7 @@
         Defaults timestamp_timeout=0
       '';
     };  
+    pam.services.greetd.enableGnomeKeyring = true;
   };
 
   virtualisation.docker.enable = true;
@@ -36,12 +46,13 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.systemd.enable = true;
 
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
   };
+
+  boot.initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "tpm2-device=auto" ];
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -54,6 +65,15 @@
     hostName = "moonlight";  
     networkmanager.enable = true;
     interfaces.enp42s0.wakeOnLan.enable = true;
+    firewall.interfaces."tailscale0".allowedTCPPorts = [ 443 11434 22 ];
+  };
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
   };
 
   services = {
@@ -91,40 +111,54 @@
         };
 
         settings = {
-          GTK = {
+      gnome.gnome-keyring.enable = true;    GTK = {
            application_prefer_dark_theme = true;
           };
         };
         extraCss = builtins.readFile ../../regreet/theme.css;
-      };
-
-    tlp = {
-      enable = true;
-      settings = {
-        CPU_SCALING_GOVERNOR_ON_AC = "powersave";
-        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-
-        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
-        CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-
-        CPU_MIN_PERF_ON_AC = 0;
-        CPU_MAX_PERF_ON_AC = 100;
-        CPU_MIN_PERF_ON_BAT = 0;
-        CPU_MAX_PERF_ON_BAT = 50;
-
-        PLATFORM_PROFILE_ON_AC = "balanced";
-        PLATFORM_PROFILE_ON_BAT = "low-power";
-
-        RUNTIME_PM_ON_AC = "on";
-        RUNTIME_PM_ON_BAT = "auto";
-
-        USB_AUTOSUSPEND = 1;
-      };
     };
-    upower.enable = true;
+    gnome.gnome-keyring.enable = true;
   };
 
   hardware.bluetooth.enable = true;
+  
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-rocm;
+    host = "0.0.0.0";
+    loadModels = [ "qwen3-code:30b" "devstral:24b" "qwen3:14b" ];
+    environmentVariables = {
+      OLLAMA_MAX_LOADED_MODELS = "2";
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0";
+      OLLAMA_KEEP_ALIVE = "30m";
+      OLLAMA_CONTEXT_LENGTH = "8192";
+    };
+  };
+
+  services.open-webui = {
+    enable = true;
+    host = "127.0.0.1";
+    environment = {
+      ENABLE_SIGNUP = "false";
+      AIOHTTP_CLIENT_TIMEOUT = "600";
+    };
+  };
+
+  services.caddy = {
+    enable = true;
+    package = pkgs.caddy.withPlugins {
+      plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
+      hash = "sha256-QSiwKqKvSxhksWBF4/MlBOpyXba5xOQ2sRwA0R7399E=";
+    };
+    environmentFile = "/var/lib/caddy/cf.env";
+    virtualHosts."ai.ashyantel.dev".extraConfig = ''
+      tls {
+        dns cloudflare {env.CF_API_TOKEN}
+      }
+      reverse_proxy 127.0.0.1:8080
+    '';
+  };
 
   programs = {
     hyprland = {
@@ -140,9 +174,18 @@
       plugins = with pkgs.obs-studio-plugins; [
         obs-backgroundremoval
       ];
+    };  
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc
+        zlib
+      ];
     };
   };
-
+  
+  
+  
   xdg.portal = {
     enable = true;
 
@@ -185,8 +228,9 @@
   users.users."ash" = {
     isNormalUser = true;
     description = "ash";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = [
+    extraGroups = [ "networkmanager" "wheel" "docker"];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdzB14w5ygeAQpZ5z81ocObW6xw+e8SvBxzGwLHVq7o ash@sunshine"
     ];
     shell = pkgs.fish;
   };
@@ -199,7 +243,7 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment = {
-    etc."greetd/wallpaper.png".source = ../../config/wallpapers/teto.png;
+    etc."greetd/wallpaper.png".source = config.home-manager.users.ash.wallpaper;
     sessionVariables = {
       GDK_SCALE = "1";
       QT_SCALE_FACTOR = "1";

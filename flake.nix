@@ -69,7 +69,7 @@
                 inputs.nix-index-database.homeModules.nix-index
                 ./home
                 ./home/utils
-                ./home/desktop.nix
+                ./home/desktop
               ];
             };
           }

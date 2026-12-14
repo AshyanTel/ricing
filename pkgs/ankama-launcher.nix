@@ -1,5 +1,4 @@
-{ lib
-, appimageTools
+{ appimageTools
 , fetchurl
 }:
 
@@ -9,7 +8,7 @@ let
 
   src = fetchurl {
     url = "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
-    sha256 = "sha256-qb0lUPSs3uTMxgoE2Rt9Cxgexfmv10BLroI8JmXe5mA=";
+    sha256 = "sha256-FBse1Ux9oRgIz3uGJxWRQ309QIXOYiO0/Eo3Byi9wos=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
