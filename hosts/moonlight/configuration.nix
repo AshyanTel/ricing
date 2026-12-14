@@ -52,6 +52,8 @@
     pkiBundle = "/var/lib/sbctl";
   };
 
+  boot.initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "tpm2-device=auto" ];
+
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -63,7 +65,15 @@
     hostName = "moonlight";  
     networkmanager.enable = true;
     interfaces.enp42s0.wakeOnLan.enable = true;
-    firewall.interfaces."tailscale0".allowedTCPPorts = [ 443 11434 ];
+    firewall.interfaces."tailscale0".allowedTCPPorts = [ 443 11434 22 ];
+  };
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
   };
 
   services = {
@@ -219,7 +229,8 @@
     isNormalUser = true;
     description = "ash";
     extraGroups = [ "networkmanager" "wheel" "docker"];
-    packages = [
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdzB14w5ygeAQpZ5z81ocObW6xw+e8SvBxzGwLHVq7o ash@sunshine"
     ];
     shell = pkgs.fish;
   };
