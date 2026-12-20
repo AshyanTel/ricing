@@ -5,6 +5,7 @@
     ./modules/caelestia.nix
     ./modules/special-ws.nix
     ./modules/wallpaper.nix
+    ./modules/opencode.nix
     ./apps.nix
     ./hyprland.nix
     ./theme.nix

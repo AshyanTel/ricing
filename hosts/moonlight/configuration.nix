@@ -14,7 +14,6 @@
     ../../modules/audio.nix
     ../../modules/burautics.nix
     ../../modules/gaming.nix
-    ../../modules/social.nix
     ../../modules/utils.nix
     ../../modules/ctf.nix
     ../../modules/tailscale.nix
